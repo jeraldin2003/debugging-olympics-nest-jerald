@@ -7,8 +7,10 @@ export class TicketsService {
   constructor(private readonly db: DatabaseService) {}
 
   list(search: string) {
-    const query = `SELECT * FROM tickets WHERE title LIKE '%${search}%' OR description LIKE '%${search}%'`;
-    return this.db.db.prepare(query).all();
+    const query =
+      "SELECT * FROM tickets WHERE title LIKE ? OR description LIKE ?";
+    const pattern = `%${search}%`;
+    return this.db.db.prepare(query).all(pattern, pattern);
   }
 
   create(dto: CreateTicketDto, owner: string) {

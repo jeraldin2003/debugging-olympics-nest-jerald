@@ -41,6 +41,8 @@ export class TicketsController {
   }
 
   @Put(':id/status')
+  @UseGuards(RolesGuard)
+  @Roles('admin')
   updateStatus(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateStatusDto) {
     return this.ticketsService.updateStatus(id, dto.status);
   }
